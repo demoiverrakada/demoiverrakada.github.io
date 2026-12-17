@@ -7,100 +7,21 @@
   <meta name="description" content="Posts by Umang Agarwal on AI safety.">
   <link rel="canonical" href="https://demoiverrakada.github.io/writing/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230b57d0'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Helvetica,Arial,sans-serif'%20font-size='38'%20font-weight='700'%20text-anchor='middle'%20fill='white'%3EU%3C/text%3E%3C/svg%3E">
-  <style>
-    :root { --text: #1d1d1f; --muted: #6e6e73; --link: #0b57d0; --rule: #e5e5ea; --bg: #ffffff; --panel: #f5f5f7; }
-    @media (prefers-color-scheme: dark) {
-      :root { --text: #f2f2f7; --muted: #a1a1a6; --link: #8ab4f8; --rule: #3a3a3c; --bg: #1c1c1e; --panel: #2c2c2e; }
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text);
-           font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
-    main { max-width: 720px; margin: 0 auto; padding: 64px 24px 88px; }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    nav { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 48px; font-size: 15px; }
-    nav .home { color: var(--text); font-weight: 600; }
-    nav .sections a { margin-left: 18px; color: var(--muted); }
-    nav .sections a:hover { color: var(--link); }
-
-    header { display: flex; align-items: center; gap: 28px; margin-bottom: 32px; }
-    header img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.015em; }
-    .role { color: var(--muted); margin: 0 0 10px; font-size: 16px; }
-    .links { font-size: 15px; }
-    .links a { margin-right: 16px; white-space: nowrap; }
-
-    .facts { background: var(--panel); border-radius: 10px; padding: 14px 18px; margin: 28px 0 8px; font-size: 15px; }
-    .facts div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 3px 0; }
-    .facts dt { color: var(--muted); }
-    .facts dd { margin: 0; }
-
-    h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted);
-         margin: 52px 0 16px; padding-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 24px; }
-    h2 .updated { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 8px; }
-    p { margin: 0 0 14px; }
-    .label { font-weight: 600; margin: 18px 0 6px; }
-
-    blockquote { margin: 0 0 16px; padding: 4px 0 4px 16px; border-left: 3px solid var(--link); }
-    ul.plain { margin: 0 0 14px; padding-left: 20px; }
-    ul.plain li { margin-bottom: 6px; }
-    .refs li { font-size: 15px; }
-    .refs .meta { color: var(--muted); }
-
-    .timeline { list-style: none; margin: 0; padding: 0; }
-    .timeline li { display: grid; grid-template-columns: 160px 1fr; gap: 16px; margin-bottom: 14px; }
-    .timeline .when { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; padding-top: 1px; }
-    .timeline .sub { display: block; color: var(--muted); font-size: 15px; }
-
-    .project-title { font-weight: 600; margin-bottom: 4px; }
-    .project-title.spaced { margin-top: 32px; }
-    h3 { font-size: 17px; margin: 44px 0 4px; }
-    .muted { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
-    figure { margin: 4px 0 12px; }
-    figure img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; background: #fff; }
-    .honors { list-style: none; margin: 0; padding: 0; }
-    .honors li { display: grid; grid-template-columns: 160px 1fr; gap: 16px; margin-bottom: 10px; }
-    .honors .when { color: var(--muted); font-size: 15px; padding-top: 1px; }
-    .project-links { font-size: 15px; }
-    .project-links a { margin-right: 14px; }
-
-    footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
-
-    @media (max-width: 560px) {
-      main { padding-top: 32px; }
-      nav { margin-bottom: 32px; }
-      nav { flex-direction: column; align-items: flex-start; gap: 6px; }
-      nav .sections { display: flex; flex-wrap: wrap; }
-      nav .sections a { margin: 0 16px 0 0; }
-      header { flex-direction: column; align-items: flex-start; gap: 18px; }
-      header img { width: 104px; height: 104px; }
-      .facts div { grid-template-columns: 1fr; gap: 0; padding: 4px 0; }
-      .timeline li, .honors li { grid-template-columns: 1fr; gap: 0; margin-bottom: 16px; }
-    }
-  
-    .back { font-size: 15px; }
-    .post-meta { color: var(--muted); font-size: 15px; margin: 0 0 32px; }
-    article h1 { font-size: 30px; margin: 0 0 8px; }
-    article h2 { font-size: 21px; font-weight: 600; text-transform: none; letter-spacing: -0.01em; color: var(--text);
-      margin: 40px 0 12px; padding-top: 0; border-top: 0; }
-    article img { max-width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; }
-    article pre { background: var(--panel); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
-    article code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .posts { list-style: none; margin: 0; padding: 0; }
-    .posts li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; margin-bottom: 14px; }
-    .posts .when { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; padding-top: 1px; }
-    .posts .summary { display: block; color: var(--muted); font-size: 15px; }
-    @media (max-width: 560px) { .posts li { grid-template-columns: 1fr; gap: 0; } }
-  </style>
+  <script src="/assets/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lora:wght@700&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<main>
-  <nav>
-    <a class="home" href="/">Umang Agarwal</a>
-    <span class="sections"><a href="/writing/">Writing</a><a href="/#projects">Projects</a><a href="/#contact">Contact</a></span>
-  </nav>
+<header class="site-header">
+  <div class="bar">
+    <a class="site-title" href="/">Umang Agarwal</a>
+    <nav class="site-nav"><a href="/#projects">Projects</a><a href="/writing/">Writing</a><a href="/#contact">Contact</a></nav>
+    <label class="theme-picker">Theme<select id="theme-select" aria-label="Colour theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option></select></label>
+  </div>
+</header>
+<main class="narrow">
 
   <h1>Writing</h1>
   <p class="muted">Notes, results and experiments on AI safety.</p><!-- SUBSTACK: when the URL exists, add: Posts also go out by email on <a href="SUBSTACK_URL">Substack</a>. -->
@@ -109,7 +30,7 @@
     <!-- POSTS: newest first. Copy this line for each post:
     <li><span class="when">Dec 2026</span><span><a href="/writing/post-slug.html">Post title</a><span class="summary">One-line summary.</span></span></li>
     -->
-    <li><span class="when">Nov 2026</span><span><a href="https://www.lesswrong.com/posts/m76ygTSPhbGZ8wxpr/tracing-information-flow-to-check-whether-ai-reviewers-are">Tracing information flow to check whether AI reviewers are really independent</a> <span style="color:var(--muted);font-size:15px">(LessWrong)</span><span class="summary">Testing whether an AI reviewer told to judge independently is swayed by a colleague's note, from Apart's AI Collusion Research Sprint.</span></span></li>
+    <li><span class="when">Nov 2026</span><span><a href="https://www.lesswrong.com/posts/m76ygTSPhbGZ8wxpr/tracing-information-flow-to-check-whether-ai-reviewers-are">Tracing information flow to check whether AI reviewers are really independent</a> <span class="source">(LessWrong)</span><span class="summary">Testing whether an AI reviewer told to judge independently is swayed by a colleague's note, from Apart's AI Collusion Research Sprint.</span></span></li>
   </ul>
 
   <footer>Umang Agarwal &middot; <a href="/">Home</a></footer>
