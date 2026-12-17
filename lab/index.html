@@ -12,6 +12,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lora:wght@700&display=swap">
   <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    /* Collapsible lab-note entries. */
+    .notes details { border-top: 1px solid var(--rule); }
+    .notes details:last-of-type { border-bottom: 1px solid var(--rule); }
+    .notes summary {
+      list-style: none; cursor: pointer; padding: 16px 2px;
+      display: flex; align-items: baseline; gap: 12px;
+      font-size: 19px; font-weight: 600;
+    }
+    .notes summary::-webkit-details-marker { display: none; }
+    .notes summary::before {
+      content: "\25B8"; color: var(--muted); font-size: 0.8em;
+      font-weight: 400; line-height: 1.6;
+    }
+    .notes details[open] summary::before { content: "\25BE"; }
+    .notes summary:hover { color: var(--link); }
+    .notes summary .when {
+      margin-left: auto; color: var(--muted); font-weight: 400; font-size: 16px;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .notes .body { padding: 2px 2px 22px 28px; }
+    .notes .body .summary { margin: 0 0 12px; }
+    .notes .body ul.results { margin: 0; }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -25,35 +49,45 @@
 
   <h1>Lab notes</h1>
   <!-- EDIT THIS LINE in your own words if you like. No "nothing serious here" disclaimers. -->
-  <p class="muted">Small experiments and quick things I try, with the numbers I measured. Newest first.</p>
+  <p class="muted">Small experiments and quick things I try, with the numbers I measured. Click a title to open it. Newest first.</p>
+
+  <div class="notes">
 
   <!--
     ============================================================
-    HOW TO ADD AN ENTRY (copy one .project block, newest at top):
+    HOW TO ADD AN ENTRY (copy one <details> block, newest at top):
 
-    <div class="project">
-      <h3>Title <span class="when">Mon YYYY</span></h3>
-      <p class="summary">One or two sentences: what I tried.</p>
-      <ul class="results">
-        <li>A number or a thing that happened.</li>
-        <li>What surprised me.</li>
-      </ul>
-    </div>
+    <details>
+      <summary>Title <span class="when">DD Mon YYYY</span></summary>
+      <div class="body">
+        <p class="summary">One or two sentences: what I tried.</p>
+        <ul class="results">
+          <li>A number or a thing that happened.</li>
+          <li>What surprised me.</li>
+        </ul>
+      </div>
+    </details>
+
+    Add open to the first one (<details open>) if you want it expanded by default.
     ============================================================
   -->
 
   <!-- DRAFT ENTRY: facts below verified from the live server's /stats on 2026-12-18.
        Rewrite the prose in your own words before merging; keep or trim the numbers. -->
-  <div class="project">
-    <h3>Load-testing a toy login server against itself <span class="when">Dec 2026</span></h3>
-    <p class="summary">I built a deliberately vulnerable localhost login server (Python <code>http.server</code> + in-memory SQLite) and hammered it with an async brute-forcer to watch CPU and memory. Both ran on the same laptop (Apple M2, 8 cores).</p>
-    <ul class="results">
-      <li>Both the server and the load script run on one machine over localhost, so this measures the two competing for the same CPU, not a server surviving a real network flood.</li>
-      <li>~1.5 million login requests processed. Memory stayed flat at ~19&nbsp;MB the whole time &mdash; no leak, because the request logs are capped (a 50-entry and a 60-entry deque).</li>
-      <li>The server used ~1.3 cores; the attacker only ~0.5. The server works harder than the client &mdash; asyncio generating load is cheaper than parsing each request through a lock-serialised SQLite connection.</li>
-      <li>CPU was the ceiling, not memory. It's a single process, so the GIL pins it near one core.</li>
-      <li>What I'd try next: a multi-process version (<code>SO_REUSEPORT</code> across all cores) to see how much higher the throughput goes.</li>
-    </ul>
+  <details>
+    <summary>Load-testing a toy login server against itself <span class="when">18 Dec 2026</span></summary>
+    <div class="body">
+      <p class="summary">I built a deliberately vulnerable localhost login server (Python <code>http.server</code> + in-memory SQLite) and hammered it with an async brute-forcer to watch CPU and memory. Both ran on the same laptop (Apple M2, 8 cores).</p>
+      <ul class="results">
+        <li>Both the server and the load script run on one machine over localhost, so this measures the two competing for the same CPU, not a server surviving a real network flood.</li>
+        <li>~1.5 million login requests processed. Memory stayed flat at ~19&nbsp;MB the whole time &mdash; no leak, because the request logs are capped (a 50-entry and a 60-entry deque).</li>
+        <li>The server used ~1.3 cores; the attacker only ~0.5. The server works harder than the client &mdash; asyncio generating load is cheaper than parsing each request through a lock-serialised SQLite connection.</li>
+        <li>CPU was the ceiling, not memory. It's a single process, so the GIL pins it near one core.</li>
+        <li>What I'd try next: a multi-process version (<code>SO_REUSEPORT</code> across all cores) to see how much higher the throughput goes.</li>
+      </ul>
+    </div>
+  </details>
+
   </div>
 
   <footer>Umang Agarwal &middot; <a href="/">Home</a></footer>
