@@ -124,14 +124,14 @@
 
   <dl class="facts">
     <div><dt>Job</dt><dd>Software Development Engineer, Amazon, India</dd></div>
-    <div><dt>Studying</dt><dd>AI safety: monitoring AI agents, emotion probes, and model diffing</dd></div>
+    <div><dt>Studying</dt><dd>AI safety: how much code AI models write, monitoring AI agents, and model diffing</dd></div>
     <div><dt>Looking for</dt><dd>A fellowship or job in AI safety</dd></div>
     <div><dt>Previously</dt><dd>Built a cryptographic voting system used in IIT Delhi elections</dd></div>
   </dl>
 
-  <h2 id="now">Now <span class="updated">updated November 2026</span></h2>
+  <h2 id="now">Now <span class="updated">updated December 2026</span></h2>
   <p>Alongside my job, I'm studying AI safety, reading research papers, and running my own experiments. I'm also looking for a fellowship or job in the field.</p>
-  <p>Latest: I published <a href="https://www.lesswrong.com/posts/m76ygTSPhbGZ8wxpr/tracing-information-flow-to-check-whether-ai-reviewers-are">Tracing information flow to check whether AI reviewers are really independent</a> on LessWrong, from my project at Apart's AI Collusion Research Sprint.</p>
+  <p>Latest: I made my <a href="https://github.com/demoiverrakada/code-quality-bigcodebench">code-simplicity benchmark</a> public. It measures whether AI models write more code than a task needs, across 114 published models and the 2026 models. I also joined AI Safety for Builders, where I'm working on the Safety-Gap project.</p>
 
   <h2 id="questions">Questions I'm curious about</h2>
   <ul class="plain">
@@ -143,6 +143,8 @@
 
   <h2 id="timeline">Timeline</h2>
   <ul class="timeline">
+    <li><span class="when">Dec 2026 &ndash; now</span>
+        <span>AI Safety for Builders<span class="sub">Safety-Gap project, with mentor Alex</span></span></li>
     <li><span class="when">Jul 2026 &ndash; now</span>
         <span>Software Development Engineer, Amazon<span class="sub">India</span></span></li>
     <li><span class="when">Oct 2026</span>
@@ -158,22 +160,26 @@
   </ul>
 
   <h2 id="projects">Projects</h2>
-  <p class="project-title">Do AI reviewers really judge independently?</p>
+  <p class="project-title">Do newer AI models write more code than needed?</p>
+  <p>Coding benchmarks only check whether code passes the tests. I scored how much code models write on BigCodeBench's 1,140 Python tasks, comparing each passing answer with other models' passing answers to the same task, using only scripts and no AI judge. Across 114 published models, the ones that pass more tests tend to write more code, and within model families it got worse through 2024&ndash;25: GPT-4 (2023) was simpler than 62% of the pool, GPT-4o (Nov 2024) only 35%. The 2026 models I ran, Claude Opus 5.5 and gpt-6-luna, are back to about average. The score is mostly a length measure: on Code Review Stack Exchange it picks the upvoted rewrite 73% of the time, and counting statements alone gets 75%.</p>
+  <p class="project-links"><a href="https://github.com/demoiverrakada/code-quality-bigcodebench">Code and data</a></p>
+
+  <p class="project-title spaced">Do AI reviewers really judge independently?</p>
   <p>At Apart's AI Collusion Research Sprint, I built a loan-review workspace from 200 real 2025 Vermont mortgages and tested whether an AI reviewer told to judge independently is swayed by a colleague's note. With the note, Claude Opus 5.5 still said its rating was independent in 21 of 24 runs. A transcript monitor caught 1 of the 6 Claude cases; my "flow audit", which reruns the reviewer without the note and against a placebo, caught all 6, with no observed false alarms across 67 independent cases. On Gemma 4 12B the two did about equally well. Small study, one domain.</p>
   <p class="project-links">
     <a href="https://www.lesswrong.com/posts/m76ygTSPhbGZ8wxpr/tracing-information-flow-to-check-whether-ai-reviewers-are">LessWrong post</a>
     <a href="https://apartresearch.com/project/crosschecking-ai-agents-decisions-did-they-depend-on-another-agents-work-7fqz">Apart report</a>
   </p>
 
-  <p class="project-title spaced">Emotion probes as a deception signal (in progress)</p>
+  <p class="project-title spaced">Emotion probes as a deception signal (paused)</p>
   <p>I reproduced Hollowell's released emotion vectors for Gemma 2 exactly, and my own re-run of Gemma-2-9B-it matched his activations across all 42 layers. Across four models (Gemma 2 9B and 27B, Qwen2.5 7B and 32B), the probe readings mostly mirror what the model's words already say: a text classifier explains 77–90% of them, and telling Gemma to stay cheerful hid no negativity. In models trained to keep a secret, a strong apparent &ldquo;anxious&rdquo; signal failed its planned control: truthful answers read even more anxious, so it is a topic effect, not a lie signal.</p>
 
   <p class="project-title spaced">Model diffing under dilution</p>
   <p>I tested four model-diffing methods (ADL, Diff Mining, perplexity differencing, CDD) on 12 diluted Qwen3-1.7B fine-tunes. Undiluted, CDD recovered 5 of 7 planted facts; diluted, none of the methods recovered any at standard budgets. The released series also changed training steps, so it doesn't isolate dilution.</p>
   <p class="project-links"><a href="https://github.com/demoiverrakada/diffing-dilution">Code and data</a></p>
 
-  <p class="project-title spaced">End-to-end cryptographic voting system</p>
-  <p>My major project so far isn't in AI safety. It was a college project where I implemented a cryptographic voting system end to end for college elections, and it was actually used in IIT Delhi elections, including about 3,000 voters in April 2026. It's based on a research paper by Prashant Agrawal.</p>
+  <p class="project-title spaced">Cryptographic voting system</p>
+  <p>My major project so far isn't in AI safety. It was a college project where I built a cryptographic voting system with a teammate, and it was actually used in IIT Delhi elections, including about 3,000 voters in April 2026. My parts were the organiser dashboard, booth and remote voting, and the cryptographic services. It's based on a research paper by Prashant Agrawal.</p>
   <ul class="plain">
     <li>A React Native app for voters to verify their own votes</li>
     <li>A Node.js/Express backend with MongoDB</li>
@@ -233,9 +239,9 @@
   </ul>
 
   <h2 id="contact">Contact</h2>
-  <p>Email is the best way to reach me: <a href="mailto:omung.agarwal@gmail.com">omung.agarwal@gmail.com</a>. My code is on GitHub as <a href="https://github.com/demoiverrakada">demoiverrakada</a>. If you work on monitoring AI agents, emotion probes, interpretability, or model diffing, I'd love to hear from you.</p>
+  <p>Email is the best way to reach me: omung.agarwal@gmail.com. My code is on GitHub as <a href="https://github.com/demoiverrakada">demoiverrakada</a>. If you work on monitoring AI agents, emotion probes, interpretability, or model diffing, I'd love to hear from you.</p>
 
-  <footer>Last updated November 2026 &middot; Plain HTML and CSS, no frameworks.</footer>
+  <footer>Last updated December 2026 &middot; Plain HTML and CSS, no frameworks.</footer>
 </main>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a3defc5d1704431888c645bde742cbd"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
